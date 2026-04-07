@@ -1,0 +1,610 @@
+
+
+
+
+
+
+package Costumerpage;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import com.toedter.calendar.JDateChooser;
+import java.util.Date;
+
+
+
+
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Cursor;
+import javax.swing.BorderFactory;
+import javax.swing.border.TitledBorder;
+
+public class booking extends javax.swing.JFrame {
+    
+    private String heldPrice;
+    
+    
+    // Add "String userEmail" inside the parentheses here
+public booking(String packageName, String price, String userEmail) { 
+    initComponents();
+    this.heldPrice = price; 
+    
+    // Now 'userEmail' is recognized and the error will go away!
+    jTextField1.setText(userEmail);
+    jTextField1.setEditable(false);
+    
+    autoFillDetails(userEmail);
+    
+    if(packageName != null) {
+        jComboBox1.setSelectedItem(packageName);
+    }
+    
+    styleBookingUI();
+    this.setLocationRelativeTo(null);
+    
+    
+  
+    jTextField1.setText(userEmail);
+    jTextField1.setEditable(false);
+    
+    
+    
+    
+    
+    
+    
+    
+    // 2. BACK TO DASHBOARD LOGIC (Fixed & Closed)
+        this.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                new dsds(userEmail).setVisible(true);
+                dispose();
+            }
+        }); //
+    
+    
+    
+    
+    
+    
+    
+    
+    
+}
+    
+    
+     
+    
+    
+  private void styleBookingUI() {
+    // --- LIGHT COLOR PALETTE ---
+    Color bgLight = new Color(248, 249, 250);     // Very light gray/white background
+    Color cardWhite = new Color(255, 255, 255);    // Pure white for panels
+    Color fieldBorder = new Color(222, 226, 230); // Soft border for inputs
+    Color accentBlue = new Color(13, 110, 253);   // Modern "Bootstrap" Blue
+    Color textDark = new Color(33, 37, 41);       // Deep charcoal for text
+    Color labelGray = new Color(108, 117, 125);   // Muted gray for labels
+    
+    Font titleFont = new Font("Segoe UI Semibold", Font.BOLD, 18);
+    Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
+
+    // 1. MAIN BACKGROUND
+    mainPanel.setBackground(bgLight);
+    this.getContentPane().setBackground(bgLight); 
+
+    // 2. SUB-PANELS (White cards with soft borders)
+    javax.swing.JPanel[] panels = {personalPanel, bookingPanel};
+    for (javax.swing.JPanel p : panels) {
+        p.setBackground(cardWhite);
+        String title = (p == personalPanel) ? "Personal Information" : "Booking Details";
+        
+        p.setBorder(BorderFactory.createTitledBorder(
+            BorderFactory.createLineBorder(fieldBorder), 
+            title, 
+            TitledBorder.DEFAULT_JUSTIFICATION, 
+            TitledBorder.DEFAULT_POSITION, 
+            titleFont, textDark)); // Dark title text
+    }
+
+    // 3. LABELS (Dark gray text)
+    javax.swing.JLabel[] labels = {jLabel1, jLabel2, jLabel3, jLabel5, jLabel6, jLabel7};
+    for (javax.swing.JLabel l : labels) {
+        l.setForeground(labelGray);
+        l.setFont(labelFont);
+    }
+
+    // 4. INPUT FIELDS (White background, dark text)
+    javax.swing.JTextField[] fields = {jTextField1, jTextField2, jTextField3, jTextField4, jTextField5};
+    for (javax.swing.JTextField f : fields) {
+        f.setBackground(cardWhite);
+        f.setForeground(textDark);
+        f.setCaretColor(textDark);
+        f.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(fieldBorder),
+            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+    }
+    
+    // --- COMBOBOX FIX ---
+    jComboBox1.setUI(new javax.swing.plaf.basic.BasicComboBoxUI());
+    jComboBox1.setBackground(cardWhite);
+    jComboBox1.setForeground(textDark);
+    jComboBox1.setBorder(BorderFactory.createLineBorder(fieldBorder));
+
+    // --- BUTTON FIX (Bright Blue with White Text) ---
+    jButton6.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+    jButton6.setBackground(accentBlue);
+    jButton6.setForeground(Color.WHITE);
+    jButton6.setOpaque(true);
+    jButton6.setFont(new Font("Segoe UI", Font.BOLD, 14));
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+}
+
+
+
+public String selectedPackage;
+
+    public void setPackage(String p) {
+        this.selectedPackage = p;
+        
+        // This links to your ComboBox (jComboBox1)
+        jComboBox1.setSelectedItem(p); 
+        
+        // Console log to confirm it worked during testing
+        System.out.println("Booking page received: " + p);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        mainPanel = new javax.swing.JPanel();
+        personalPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        jTextField2 = new javax.swing.JTextField();
+        jTextField3 = new javax.swing.JTextField();
+        bookingPanel = new javax.swing.JPanel();
+        jSeparator2 = new javax.swing.JSeparator();
+        jLabel4 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jTextField4 = new javax.swing.JTextField();
+        jTextField5 = new javax.swing.JTextField();
+        jButton1 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                formMouseClicked(evt);
+            }
+        });
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        mainPanel.setBackground(new java.awt.Color(255, 255, 255));
+
+        personalPanel.setBackground(new java.awt.Color(255, 255, 255));
+        personalPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Personal Information"));
+        personalPanel.setPreferredSize(new java.awt.Dimension(700, 150));
+
+        jLabel1.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel1.setText("Email");
+
+        jLabel2.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel2.setText("Phone");
+
+        jLabel3.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel3.setText(" Password");
+
+        jTextField2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField2ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout personalPanelLayout = new javax.swing.GroupLayout(personalPanel);
+        personalPanel.setLayout(personalPanelLayout);
+        personalPanelLayout.setHorizontalGroup(
+            personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator1)
+            .addGroup(personalPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTextField3)
+                    .addGroup(personalPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, personalPanelLayout.createSequentialGroup()
+                        .addGroup(personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(personalPanelLayout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(jTextField1))
+                        .addGap(18, 18, 18)
+                        .addGroup(personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 401, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap())
+        );
+        personalPanelLayout.setVerticalGroup(
+            personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(personalPanelLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(personalPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addComponent(jLabel2)
+                .addGap(4, 4, 4)
+                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26))
+        );
+
+        bookingPanel.setBackground(new java.awt.Color(255, 255, 255));
+        bookingPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Booking Details"));
+
+        jLabel4.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "   --Select  a Package--", "Basic Lane", "Marksman", "Tactical Pro" }));
+        jComboBox1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jComboBox1ActionPerformed(evt);
+            }
+        });
+
+        jLabel5.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel5.setText("DateofBirth");
+
+        jLabel6.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel6.setText("Package");
+
+        jLabel7.setFont(new java.awt.Font("Calibri", 0, 14)); // NOI18N
+        jLabel7.setText("Date");
+
+        jTextField4.setText("MM/DD/YYYY");
+
+        jTextField5.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextField5KeyReleased(evt);
+            }
+        });
+
+        jButton1.setText("jButton1");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout bookingPanelLayout = new javax.swing.GroupLayout(bookingPanel);
+        bookingPanel.setLayout(bookingPanelLayout);
+        bookingPanelLayout.setHorizontalGroup(
+            bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jSeparator2)
+            .addGroup(bookingPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(bookingPanelLayout.createSequentialGroup()
+                        .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(bookingPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(bookingPanelLayout.createSequentialGroup()
+                                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 373, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 376, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap())
+                            .addGroup(bookingPanelLayout.createSequentialGroup()
+                                .addComponent(jLabel5)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel7)
+                                .addGap(384, 384, 384))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bookingPanelLayout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addGap(0, 0, Short.MAX_VALUE))))
+        );
+        bookingPanelLayout.setVerticalGroup(
+            bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(bookingPanelLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel5))
+                .addGroup(bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(bookingPanelLayout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addComponent(jLabel4))
+                    .addGroup(bookingPanelLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(bookingPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jButton6.setBackground(new java.awt.Color(51, 153, 255));
+        jButton6.setText("Confirm Booking");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout mainPanelLayout = new javax.swing.GroupLayout(mainPanel);
+        mainPanel.setLayout(mainPanelLayout);
+        mainPanelLayout.setHorizontalGroup(
+            mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 788, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(mainPanelLayout.createSequentialGroup()
+                .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(personalPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 814, Short.MAX_VALUE)
+                    .addComponent(bookingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 814, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        mainPanelLayout.setVerticalGroup(
+            mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(mainPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(personalPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(bookingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(12, Short.MAX_VALUE))
+        );
+
+        getContentPane().add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 850, 500));
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField2ActionPerformed
+
+    private void jTextField5KeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextField5KeyReleased
+        // TODO add your handling code here:
+        String input = jTextField5.getText();
+    
+    // Only allow numbers and dashes
+    input = input.replaceAll("[^\\d-]", "");
+    
+    int len = input.length();
+    
+    // Automatically add dashes at the 4th and 7th character
+    if (len == 4) {
+        jTextField5.setText(input + "-");
+    } else if (len == 7) {
+        jTextField5.setText(input + "-");
+    }
+    
+    // Strict limit to 10 characters (YYYY-MM-DD)
+    if (len > 10) {
+        jTextField5.setText(input.substring(0, 10));
+    }
+    }//GEN-LAST:event_jTextField5KeyReleased
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+      java.time.LocalDate today = java.time.LocalDate.now();
+    String formattedDate = today.toString(); 
+    jTextField5.setText(formattedDate);
+    javax.swing.JOptionPane.showMessageDialog(this, "Date set to Today: " + formattedDate);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+  
+    try {
+        // 1. CAPTURE DATA FROM FIELDS
+        String userEmail   = jTextField1.getText().trim(); 
+        String userPhone   = jTextField3.getText().trim(); 
+        String selectedPkg = jComboBox1.getSelectedItem().toString(); 
+        String dobInput    = jTextField4.getText().trim(); 
+        String bDateInput  = jTextField5.getText().trim(); 
+        
+        // 2. VALIDATION
+        if (userEmail.isEmpty() || userEmail.equals("Email")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid Email Address.");
+            return;
+        }
+
+        // 3. DATABASE SAVING
+        java.sql.Connection con = admin.Config.configDB();
+        
+        // Make sure your table column names match exactly (u_email vs p_account_info)
+        String sql = "INSERT INTO tbl_bookings (u_email, u_phone, b_package, b_dob, b_date) VALUES (?,?,?,?,?)";
+        java.sql.PreparedStatement pst = con.prepareStatement(sql);
+        
+        pst.setString(1, userEmail);   // This puts the email into the first column
+        pst.setString(2, userPhone);   
+        pst.setString(3, selectedPkg);
+        pst.setString(4, dobInput);
+        pst.setString(5, bDateInput);
+        
+        pst.executeUpdate(); 
+        
+        
+        
+        
+        try {
+            // Force FlatLaf to stay active for the next window
+            com.formdev.flatlaf.FlatLightLaf.setup();
+        } catch (Exception ex) {
+            System.err.println("Theme failed: " + ex.getMessage());
+        }
+        
+        
+        
+        
+
+        // 4. PASS DATA TO PAYMENT
+        // We pass userEmail here so the Payment page knows the "Account Info"
+        payment payWin = new payment(selectedPkg, this.heldPrice, userEmail); 
+        payWin.setVisible(true); 
+        
+        con.close(); 
+        this.dispose(); 
+        
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database Error: " + e.getMessage());
+    }
+        
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
+
+    private void formMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseClicked
+        
+        String email = jTextField1.getText();
+        new dsds(email).setVisible(true);
+        dispose();
+    
+        
+    }//GEN-LAST:event_formMouseClicked
+
+    /**
+     * @param args the command line arguments
+     */
+   
+    public static void main(String args[]) {
+    java.awt.EventQueue.invokeLater(() -> {
+        // You MUST add a third value (the email) here to match the new constructor
+        new booking("Basic Lane", "599", "test@example.com").setVisible(true);
+    });
+}
+   
+   
+   
+   
+   
+   
+   
+   private void autoFillDetails(String email) {
+    try {
+        Connection con = admin.Config.configDB();
+
+        // ✅ Get BOTH email + phone from accounts table
+        String sql = "SELECT u_email, u_phone FROM tbl_accounts WHERE u_email = ?";
+        PreparedStatement pst = con.prepareStatement(sql);
+        pst.setString(1, email);
+
+        ResultSet rs = pst.executeQuery();
+
+        if (rs.next()) {
+            // ✅ Auto-fill Email (Gmail)
+            String dbEmail = rs.getString("u_email");
+            if (dbEmail != null) {
+                jTextField1.setText(dbEmail);
+            }
+
+            // ✅ Auto-fill Phone
+            String phone = rs.getString("u_phone");
+            if (phone != null && !phone.isEmpty()) {
+                jTextField3.setText(phone);
+            }
+        }
+
+        rs.close();
+        pst.close();
+        con.close();
+
+    } catch (Exception e) {
+        System.out.println("Auto-fill Error: " + e.getMessage());
+    }
+}
+   
+   
+   
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bookingPanel;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField jTextField4;
+    private javax.swing.JTextField jTextField5;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JPanel personalPanel;
+    // End of variables declaration//GEN-END:variables
+}
