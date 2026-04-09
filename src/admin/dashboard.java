@@ -563,14 +563,15 @@ jTextField1.putClientProperty("JTextField.outlineColor", new java.awt.Color(0, 1
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void DELETEActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DELETEActionPerformed
-    int selectedRow = jTable1.getSelectedRow();
+   int selectedRow = jTable1.getSelectedRow();
 
     if (selectedRow == -1) {
         JOptionPane.showMessageDialog(this, "Please select a user to delete.");
         return;
     }
 
-    // 1. Get the User Type from the table (Column index 3 is 'Type')
+    
+    String id = jTable1.getValueAt(selectedRow, 0).toString();
     String userType = jTable1.getValueAt(selectedRow, 3).toString();
 
     // 2. The Shield: Check if it's an Admin
@@ -579,20 +580,31 @@ jTextField1.putClientProperty("JTextField.outlineColor", new java.awt.Color(0, 1
             "FORBIDDEN: Admin accounts cannot be deleted.", 
             "Access Denied", 
             JOptionPane.ERROR_MESSAGE);
-        return; // Stops the code here so the SQL never runs
+        return; 
     }
 
-    // 3. If not an Admin, proceed with deletion
-    int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this user?", "Confirm", JOptionPane.YES_NO_OPTION);
+    
+    int confirm = JOptionPane.showConfirmDialog(this, 
+            "Are you sure you want to delete user ID: " + id + "?", 
+            "Confirm Deletion", JOptionPane.YES_NO_OPTION);
     
     if (confirm == JOptionPane.YES_OPTION) {
         try {
-            // Your existing SQL Delete Code here...
-            // String id = jTable1.getValueAt(selectedRow, 0).toString();
-            // ... executeUpdate ...
+           
+            Connection con = Config.configDB();
+            String sql = "DELETE FROM tbl_accounts WHERE u_id = ?";
             
-            JOptionPane.showMessageDialog(this, "User deleted successfully.");
+            PreparedStatement pst = con.prepareStatement(sql);
+            pst.setString(1, id);
+            
+            int rowsDeleted = pst.executeUpdate();
+            
+            if (rowsDeleted > 0) {
+                JOptionPane.showMessageDialog(this, "User deleted successfully.");
+                loadUsers(); // This refreshes your table so the user disappears
+            }
         } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error during deletion: " + e.getMessage());
             e.printStackTrace();
         }
     }
